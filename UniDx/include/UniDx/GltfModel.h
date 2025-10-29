@@ -13,22 +13,44 @@ namespace UniDx {
 class GltfModel : public Component
 {
 public:
-    // glTF形式のモデルファイルを読み込む
+    // glTF形式のモデルファイルを読み込む（モデル、シェーダ、テクスチャ1枚を指定）
     template<typename TVertex>
-    bool Load(const std::wstring& modelPath, const std::wstring& shaderPath, const std::wstring& texturePath)
+    bool Load(const std::wstring& modelPath, const std::wstring& shaderPath, std::shared_ptr<Texture> texture)
     {
         // モデル
         if (!Load<TVertex>(modelPath)) return false;
 
         // マテリアルとシェーダー
         auto material = std::make_shared<Material>();
-        if(! material->shader.compile<TVertex>(shaderPath)) return false;
+        if (!material->shader.compile<TVertex>(shaderPath)) return false;
 
         // テクスチャ
-        auto tex = std::make_unique<Texture>();
-        SetAddressModeUV(tex.get(), 0);     // モデルで指定されたラップモード
-        if(! tex->Load(texturePath)) return false;
-        material->AddTexture(move(tex));
+        SetAddressModeUV(texture.get(), 0);     // モデルで指定されたラップモード
+        material->AddTexture(texture);
+
+        AddMaterial(material);
+        return true;
+    }
+    template<typename TVertex>
+    bool Load(const std::wstring& modelPath, const std::wstring& shaderPath, const std::wstring& texturePath)
+    {
+        // テクスチャ読み込み
+        auto tex = std::make_shared<Texture>();
+        if (!tex->Load(texturePath)) return false;
+
+        return Load<TVertex>(modelPath, shaderPath, tex);
+    }
+
+    // glTF形式のモデルファイルを読み込む（モデル、シェーダを指定）
+    template<typename TVertex>
+    bool Load(const std::wstring& modelPath, const std::wstring& shaderPath)
+    {
+        // モデル
+        if (!Load<TVertex>(modelPath)) return false;
+
+        // マテリアルとシェーダー
+        auto material = std::make_shared<Material>();
+        if (!material->shader.compile<TVertex>(shaderPath)) return false;
 
         AddMaterial(material);
         return true;

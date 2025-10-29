@@ -28,6 +28,10 @@ public:
     // ’l‚Ì•ÏŠ·
     operator T() const { return getter_(); }
 
+    // O•û”äŠr‰‰Z
+    template<typename U>
+    auto operator<=>(const U& rhs) const { return getter_() <=> rhs; }
+
 protected:
     Getter getter_;
 };

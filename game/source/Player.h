@@ -1,7 +1,6 @@
 #pragma once
 
 #include <UniDx.h>
-#include <UniDx/Rigidbody.h>
 
 using namespace UniDx;
 
@@ -17,5 +16,6 @@ public:
     virtual void OnCollisionStay(const Collision& collision) override;
     virtual void OnCollisionExit(const Collision& collision) override;
 
+private:
     UniDx::Rigidbody* rb = nullptr;
 };

@@ -175,6 +175,7 @@
     <ClInclude Include="framework.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="source\CameraBehaviour.h" />
+    <ClInclude Include="source\Enemy.h" />
     <ClInclude Include="source\main.h" />
     <ClInclude Include="source\MapData.h" />
     <ClInclude Include="source\Player.h" />
@@ -185,6 +186,7 @@
     <ClCompile Include="..\tinygltf\tiny_gltf.cc" />
     <ClCompile Include="source\CameraBehaviour.cpp" />
     <ClCompile Include="source\CreateDefaultScene.cpp" />
+    <ClCompile Include="source\Enemy.cpp" />
     <ClCompile Include="source\main.cpp" />
     <ClCompile Include="source\MapData.cpp" />
     <ClCompile Include="source\Player.cpp" />
@@ -200,6 +202,7 @@
     <Image Include="Resource\floor.png" />
     <Image Include="Resource\gradation.png" />
     <Image Include="Resource\space_frigate.png" />
+    <Image Include="Resource\Universal_A_Alb.png" />
     <Image Include="Resource\wall-1.png" />
     <Image Include="Resource\wall-2.png" />
     <Image Include="Resource\wood-1.png" />
@@ -230,6 +233,7 @@
     <None Include="Resource\M PLUS 1.spritefont" />
     <None Include="Resource\ModularCharacter.glb" />
     <None Include="Resource\ModularCharacterPBR.glb" />
+    <None Include="Resource\Pumpkin-carved-lit-a.glb" />
     <None Include="Resource\space_frigate_0.glb" />
   </ItemGroup>
   <ItemGroup>

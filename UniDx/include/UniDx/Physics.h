@@ -101,9 +101,9 @@ public:
     Collider* getCollider() const { return collider_; }
     bool isValid() const { return collider_ != nullptr; }
     void setInvalid() { collider_ = nullptr; }
-    void initOtherNew() { othersNew_.clear(); collisionsNew_.clear(); }
+    void initOtherNew() { triggersNew_.clear(); collisionsNew_.clear(); }
     void addCollide(const Collision& col) { collisionsNew_.push_back(col); }
-    void addTrigger(Collider* other) { othersNew_.push_back(other); }
+    void addTrigger(Collider* other) { triggersNew_.push_back(other); }
     void collideCallback();
 
 private:
@@ -111,8 +111,8 @@ private:
 
     std::vector<Collision> collisions_;
     std::vector<Collision> collisionsNew_;
-    std::vector<Collider*> others_;
-    std::vector<Collider*> othersNew_;
+    std::vector<Collider*> triggers_;
+    std::vector<Collider*> triggersNew_;
 };
 
 
@@ -131,6 +131,11 @@ public:
     void unregisterRigidbody(Rigidbody* rigidbody);
     void register3d(Collider* collider);
     void unregister3d(Collider* collider);
+
+    // origin, direction, maxDistance, filter (デフォルト nullptr => 全て含める)
+    // 戻り値: ヒット情報を含む optional（ヒットしなければ nullopt）
+    bool Raycast(Vector3 origin, Vector3 direction, float maxDistance,
+        RaycastHit* hitInfo = nullptr, std::function<bool(const Collider*)> filter = nullptr);
 
 private:
     struct PotentialPair {

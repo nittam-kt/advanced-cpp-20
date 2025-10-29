@@ -33,7 +33,6 @@ void Player::OnEnable()
     rb = GetComponent<Rigidbody>(true);
     assert(rb != nullptr);
 
-    rb->gravityScale = 1.5f;
     GetComponent<Collider>(true)->bounciness = 0.0f;
 }
 
